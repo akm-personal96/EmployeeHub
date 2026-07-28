@@ -1,0 +1,24 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/packages/
+/node_modules/
+
+# tool-specific files
+.vs/
+*.sln.dotsettings
+
+# build-related files
+**/[Bb]in/
+**/[Oo]bj/
+
+# project-specific files
+*.csproj.user
+*.user
+
+# secrets and environment-specific files
+appsettings.Development.json
+secrets.json
+
+# Rider
+.idea/

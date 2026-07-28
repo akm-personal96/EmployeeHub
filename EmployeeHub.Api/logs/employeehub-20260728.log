@@ -1,0 +1,88 @@
+2026-07-28 20:21:34.600 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-07-28 20:21:34.667 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-07-28 20:21:34.687 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-07-28 20:21:34.707 +05:30 [INF] No migrations were applied. The database is already up to date.
+2026-07-28 20:21:34.999 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Departments" AS "d"
+    WHERE NOT ("d"."IsDeleted"))
+2026-07-28 20:21:35.040 +05:30 [INF] User profile is available. Using 'C:\Users\Prave\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-28 20:21:35.161 +05:30 [INF] Now listening on: http://localhost:5259
+2026-07-28 20:21:35.163 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-28 20:21:35.165 +05:30 [INF] Hosting environment: Development
+2026-07-28 20:21:35.166 +05:30 [INF] Content root path: C:\Users\Prave\EmployeeHub\EmployeeHub.Api
+2026-07-28 20:21:38.920 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/ - null null
+2026-07-28 20:21:39.014 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-07-28 20:21:39.085 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/ - 404 0 null 170.4832ms
+2026-07-28 20:21:39.099 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5259/, Response status code: 404
+2026-07-28 20:21:54.018 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/swagger/index.html - null null
+2026-07-28 20:21:54.135 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/swagger/index.html - 200 null text/html;charset=utf-8 117.3201ms
+2026-07-28 20:21:54.297 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - null null
+2026-07-28 20:21:54.435 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 138.105ms
+2026-07-28 20:21:59.644 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - null null
+2026-07-28 20:21:59.720 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 75.2722ms
+2026-07-28 20:24:40.762 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5259/api/v1/Auth/login - application/json 65
+2026-07-28 20:24:40.778 +05:30 [INF] Executing endpoint 'EmployeeHub.Api.Controllers.AuthController.Login (EmployeeHub.Api)'
+2026-07-28 20:24:40.814 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(EmployeeHub.Api.Controllers.LoginRequest) on controller EmployeeHub.Api.Controllers.AuthController (EmployeeHub.Api).
+2026-07-28 20:24:40.979 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__email_0='?' (Size = 21)], CommandType='"Text"', CommandTimeout='30']
+SELECT "u"."Id", "u"."CreatedAt", "u"."DeletedAt", "u"."Email", "u"."FirstName", "u"."IsDeleted", "u"."LastName", "u"."PasswordHash", "u"."RefreshToken", "u"."RefreshTokenExpiryTime", "u"."RoleId", "u"."UpdatedAt"
+FROM "Users" AS "u"
+WHERE NOT ("u"."IsDeleted") AND "u"."Email" = @__email_0
+LIMIT 1
+2026-07-28 20:24:41.739 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@p11='?' (DbType = Guid), @p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (Size = 21), @p3='?' (Size = 6), @p4='?' (DbType = Boolean), @p5='?' (Size = 5), @p6='?' (Size = 60), @p7='?' (Size = 88), @p8='?' (DbType = DateTime), @p9='?' (DbType = Guid), @p10='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "CreatedAt" = @p0, "DeletedAt" = @p1, "Email" = @p2, "FirstName" = @p3, "IsDeleted" = @p4, "LastName" = @p5, "PasswordHash" = @p6, "RefreshToken" = @p7, "RefreshTokenExpiryTime" = @p8, "RoleId" = @p9, "UpdatedAt" = @p10
+WHERE "Id" = @p11
+RETURNING 1;
+2026-07-28 20:24:41.798 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`2[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-28 20:24:41.819 +05:30 [INF] Executed action EmployeeHub.Api.Controllers.AuthController.Login (EmployeeHub.Api) in 996.2322ms
+2026-07-28 20:24:41.820 +05:30 [INF] Executed endpoint 'EmployeeHub.Api.Controllers.AuthController.Login (EmployeeHub.Api)'
+2026-07-28 20:24:41.830 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5259/api/v1/Auth/login - 200 null application/json; charset=utf-8 1067.9684ms
+2026-07-28 20:25:14.100 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5259/api/v1/Departments - application/json 1804
+2026-07-28 20:25:14.185 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Admin)
+2026-07-28 20:25:14.189 +05:30 [INF] AuthenticationScheme: Bearer was forbidden.
+2026-07-28 20:25:14.191 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5259/api/v1/Departments - 403 0 null 90.5913ms
+2026-07-28 20:25:29.033 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/swagger/index.html - null null
+2026-07-28 20:25:29.061 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/swagger/index.html - 200 null text/html;charset=utf-8 27.3686ms
+2026-07-28 20:25:29.372 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - null null
+2026-07-28 20:25:29.386 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 13.6372ms
+2026-07-28 20:26:09.703 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/api/v1/Employees?pageNumber=1&pageSize=10 - null null
+2026-07-28 20:26:09.724 +05:30 [INF] Executing endpoint 'EmployeeHub.Api.Controllers.EmployeesController.Get (EmployeeHub.Api)'
+2026-07-28 20:26:09.752 +05:30 [INF] Route matched with {action = "Get", controller = "Employees"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(Int32, Int32, System.String) on controller EmployeeHub.Api.Controllers.EmployeesController (EmployeeHub.Api).
+2026-07-28 20:26:09.885 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "e"."Id", "e"."CreatedAt", "e"."DeletedAt", "e"."DepartmentId", "e"."Email", "e"."FirstName", "e"."HireDate", "e"."IsDeleted", "e"."LastName", "e"."PhoneNumber", "e"."RoleId", "e"."UpdatedAt"
+FROM "Employees" AS "e"
+WHERE NOT ("e"."IsDeleted")
+2026-07-28 20:26:09.892 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`2[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[EmployeeHub.Shared.Pagination.PagedResult`1[[EmployeeHub.Application.DTOs.EmployeeDto, EmployeeHub.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], EmployeeHub.Shared, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-28 20:26:09.926 +05:30 [INF] Executed action EmployeeHub.Api.Controllers.EmployeesController.Get (EmployeeHub.Api) in 170.4858ms
+2026-07-28 20:26:09.932 +05:30 [INF] Executed endpoint 'EmployeeHub.Api.Controllers.EmployeesController.Get (EmployeeHub.Api)'
+2026-07-28 20:26:09.935 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/api/v1/Employees?pageNumber=1&pageSize=10 - 200 null application/json; charset=utf-8 232.2572ms
+2026-07-28 20:27:29.755 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/api/v1/Departments - null null
+2026-07-28 20:27:29.805 +05:30 [INF] Executing endpoint 'EmployeeHub.Api.Controllers.DepartmentsController.Get (EmployeeHub.Api)'
+2026-07-28 20:27:29.815 +05:30 [INF] Route matched with {action = "Get", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get() on controller EmployeeHub.Api.Controllers.DepartmentsController (EmployeeHub.Api).
+2026-07-28 20:27:29.835 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "d"."Id", "d"."CreatedAt", "d"."DeletedAt", "d"."Description", "d"."IsDeleted", "d"."Name", "d"."UpdatedAt"
+FROM "Departments" AS "d"
+WHERE NOT ("d"."IsDeleted")
+2026-07-28 20:27:29.845 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`2[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Collections.Generic.IReadOnlyList`1[[EmployeeHub.Domain.Entities.Department, EmployeeHub.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-07-28 20:27:29.867 +05:30 [INF] Executed action EmployeeHub.Api.Controllers.DepartmentsController.Get (EmployeeHub.Api) in 47.1626ms
+2026-07-28 20:27:29.870 +05:30 [INF] Executed endpoint 'EmployeeHub.Api.Controllers.DepartmentsController.Get (EmployeeHub.Api)'
+2026-07-28 20:27:29.875 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/api/v1/Departments - 200 null application/json; charset=utf-8 120.1948ms
+2026-07-28 20:28:39.369 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5259/api/v1/Departments/74d6cd6f-d9c6-490a-bf8a-3e1d9a0ca0ae - null null
+2026-07-28 20:28:39.376 +05:30 [INF] Executing endpoint 'EmployeeHub.Api.Controllers.DepartmentsController.GetById (EmployeeHub.Api)'
+2026-07-28 20:28:39.434 +05:30 [INF] Route matched with {action = "GetById", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid) on controller EmployeeHub.Api.Controllers.DepartmentsController (EmployeeHub.Api).
+2026-07-28 20:28:39.484 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT "d"."Id", "d"."CreatedAt", "d"."DeletedAt", "d"."Description", "d"."IsDeleted", "d"."Name", "d"."UpdatedAt"
+FROM "Departments" AS "d"
+WHERE NOT ("d"."IsDeleted") AND "d"."Id" = @__id_0
+LIMIT 1
+2026-07-28 20:28:39.488 +05:30 [INF] Executing OkObjectResult, writing value of type '<>f__AnonymousType0`2[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[EmployeeHub.Domain.Entities.Department, EmployeeHub.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-28 20:28:39.494 +05:30 [INF] Executed action EmployeeHub.Api.Controllers.DepartmentsController.GetById (EmployeeHub.Api) in 54.8295ms
+2026-07-28 20:28:39.498 +05:30 [INF] Executed endpoint 'EmployeeHub.Api.Controllers.DepartmentsController.GetById (EmployeeHub.Api)'
+2026-07-28 20:28:39.501 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5259/api/v1/Departments/74d6cd6f-d9c6-490a-bf8a-3e1d9a0ca0ae - 200 null application/json; charset=utf-8 132.0312ms
