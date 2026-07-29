@@ -23,14 +23,17 @@ jobs:
         with:
           dotnet-version: '8.x'
 
-      - name: Publish API
-        run: dotnet publish EmployeeHub.Api/EmployeeHub.Api.csproj --configuration Release --output "${{ github.workspace }}/publish"
+      - name: Build with dotnet
+        run: dotnet build --configuration Release
+
+      - name: dotnet publish
+        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: .net-app
-          path: ${{ github.workspace }}/publish
+          path: ${{env.DOTNET_ROOT}}/myapp
 
   deploy:
     runs-on: windows-latest
@@ -48,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_157492F3135145E091B07206AE7AD5FF }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_A68050C0234841C48FF2DDE65926D44B }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_659140AE3AA7489B9BE346C28C0810F8 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_F9FB26169F5C461880B4C55D7302C761 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_F112DE1EEB424EBA8BF5109917BC744D }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_53A6C7C3026842E98C1BEE53A293BDDF }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
@@ -58,5 +61,5 @@ jobs:
         with:
           app-name: 'dotnet-training-api-arvindKumar'
           slot-name: 'Production'
-          package: ${{ github.workspace }}/publish
+          package: .
           
