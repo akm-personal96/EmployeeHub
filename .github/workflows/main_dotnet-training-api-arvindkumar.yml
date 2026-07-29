@@ -12,43 +12,50 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+
     permissions:
-      contents: read #This is required for actions/checkout
+      contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Set up .NET Core
+      - name: Setup .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.x'
 
-      - name: Build with dotnet
-        run: dotnet build --configuration Release
+      - name: Restore NuGet Packages
+        run: dotnet restore EmployeeHub.Api/EmployeeHub.Api.csproj
 
-      - name: dotnet publish
-        run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+      - name: Build Application
+        run: dotnet build EmployeeHub.Api/EmployeeHub.Api.csproj --configuration Release --no-restore
 
-      - name: Upload artifact for deployment job
+      - name: Publish Application
+        run: dotnet publish EmployeeHub.Api/EmployeeHub.Api.csproj --configuration Release --no-build --output "${{ github.workspace }}/publish"
+
+      - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: .net-app
-          path: ${{env.DOTNET_ROOT}}/myapp
+          path: ${{ github.workspace }}/publish
 
   deploy:
     runs-on: windows-latest
     needs: build
+
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
+      id-token: write
+      contents: read
 
     steps:
-      - name: Download artifact from build job
+      - name: Download Build Artifact
         uses: actions/download-artifact@v4
         with:
           name: .net-app
-      
-      - name: Login to Azure
+          path: ${{ github.workspace }}/publish
+
+      - name: Azure Login
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_F9FB26169F5C461880B4C55D7302C761 }}
@@ -56,10 +63,8 @@ jobs:
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_53A6C7C3026842E98C1BEE53A293BDDF }}
 
       - name: Deploy to Azure Web App
-        id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'dotnet-training-api-arvindKumar'
-          slot-name: 'Production'
-          package: .
-          
+          app-name: dotnet-training-api-arvindKumar
+          slot-name: Production
+          package: ${{ github.workspace }}/publish
