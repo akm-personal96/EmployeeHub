@@ -1,3 +1,4 @@
+CI/CD Test
 # EmployeeHub
 
 EmployeeHub is a production-ready ASP.NET Core 8 Web API built with Clean Architecture, SQLite, Entity Framework Core, CQRS without MediatR, JWT authentication, and Swagger.
